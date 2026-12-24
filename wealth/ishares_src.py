@@ -1,11 +1,17 @@
-"""Getting data from ishares.com"""
+"""Getting data from ishares.com
+
+If the site asks for a session, put your browser's ``Cookie`` header in the ``WEALTH_ISHARES_COOKIE``
+environment variable; it is read at each request and sent as is. Without it, no cookie is sent.
+"""
+
+import os
 
 import pandas as pd
 import matplotlib.pyplot as plt
 from wealth.util import json_store
 
 DFLT_HEADERS_STR = '''
--H ‘Accept: application/json, text/javascript, /; q=0.01’ -H ‘Cookie: AllowAnalytics=true; omni_newRepeat=1631073161998-Repeat; at_check=true; mbox=session#8889a7632acd48d4ab7c7afd31aab62e#1631074614; JSESSION_blk-one01=BEDD3BCE752184793FDA163E00C48453.04; ts-us-ishares-locale=en_US; us-ishares-recent-funds=239726’ -H ‘Accept-Language: en-us’ -H ‘Host: www.ishares.com’ -H ‘User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.2 Safari/605.1.15’ -H ‘Referer: https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf’ -H ‘Accept-Encoding: gzip, deflate, br’ -H ‘Connection: keep-alive’ -H ‘X-Requested-With: XMLHttpRequest’
+-H ‘Accept: application/json, text/javascript, /; q=0.01’ -H ‘Accept-Language: en-us’ -H ‘Host: www.ishares.com’ -H ‘User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.2 Safari/605.1.15’ -H ‘Referer: https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf’ -H ‘Accept-Encoding: gzip, deflate, br’ -H ‘Connection: keep-alive’ -H ‘X-Requested-With: XMLHttpRequest’
 '''
 
 
@@ -33,7 +39,6 @@ sp_500_composition_url_template = (
 
 DFLT_HEADERS = {
     'Accept': 'application/json, text/javascript, /; q=0.01',
-    'Cookie': 'AllowAnalytics=true; omni_newRepeat=1631073161998-Repeat; at_check=true; mbox=session#8889a7632acd48d4ab7c7afd31aab62e#1631074614; JSESSION_blk-one01=BEDD3BCE752184793FDA163E00C48453.04; ts-us-ishares-locale=en_US; us-ishares-recent-funds=239726',
     'Accept-Language': 'en-us',
     'Host': 'www.ishares.com',
     'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.2 Safari/605.1.15',
@@ -44,6 +49,16 @@ DFLT_HEADERS = {
 }
 
 
+# The environment variable that holds the Cookie header to send to ishares.com, if any.
+COOKIE_ENVVAR = 'WEALTH_ISHARES_COOKIE'
+
+
+def dflt_headers():
+    """``DFLT_HEADERS``, plus the ``Cookie`` header the environment gives (``COOKIE_ENVVAR``), if any."""
+    cookie = os.environ.get(COOKIE_ENVVAR)
+    return {**DFLT_HEADERS, 'Cookie': cookie} if cookie else dict(DFLT_HEADERS)
+
+
 DFLT_DATE = 2021_08_27
 
 from typing import Union
@@ -52,7 +67,7 @@ Date = Union[int, str]
 
 
 def response_for_date(date=DFLT_DATE, headers=None):
-    headers = headers or DFLT_HEADERS
+    headers = headers or dflt_headers()
     import requests
 
     return requests.get(
