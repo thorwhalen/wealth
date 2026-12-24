@@ -1,7 +1,7 @@
 """Getting data from ishares.com
 
 If the site asks for a session, put your browser's ``Cookie`` header in the ``WEALTH_ISHARES_COOKIE``
-environment variable; it is read at each request and sent as is. Without it, no cookie is sent.
+environment variable; it is read at each request. Without it, no cookie is sent.
 """
 
 import os
@@ -55,7 +55,7 @@ COOKIE_ENVVAR = 'WEALTH_ISHARES_COOKIE'
 
 def dflt_headers():
     """``DFLT_HEADERS``, plus the ``Cookie`` header the environment gives (``COOKIE_ENVVAR``), if any."""
-    cookie = os.environ.get(COOKIE_ENVVAR)
+    cookie = os.environ.get(COOKIE_ENVVAR, '').strip()
     return {**DFLT_HEADERS, 'Cookie': cookie} if cookie else dict(DFLT_HEADERS)
 
 
