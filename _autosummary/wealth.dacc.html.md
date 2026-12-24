@@ -45,7 +45,7 @@ but rows are the items under study) and whose columns represent their features.
 ['EBITDA', 'Total Debt', 'Free Cash Flow', 'Gross Profit Margin']
 ```
 
-#### update(\*\*F) → None.  Update D from mapping/iterable E and F.
+#### update(`[E]`\*\*F) → None.  Update D from mapping/iterable E and F.
 
 If E present and has a .keys() method, does:     for k in E.keys(): D[k] = E[k]
 If E present and lacks .keys() method, does:     for (k, v) in E: D[k] = v

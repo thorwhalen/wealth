@@ -5,17 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-22 20:00 UTC** from commit <a href="https://github.com/thorwhalen/wealth/commit/0fbbae16c7106ba44cdba45ef7e14ec08cde9b9f"><code>0fbbae1</code></a> on branch <code>master</code>, for **wealth 0.1.6** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-24 02:01 UTC** from commit <a href="https://github.com/thorwhalen/wealth/commit/6281ccaa2d7a5be059961a66aff4f445b4c0a84d"><code>6281cca</code></a> on branch <code>master</code>, for **wealth 0.1.6** (from <code>pyproject.toml</code>).
 
-:::{note}
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+:::{warning}
+The documentation and the package may be misaligned:
+
+- The documented version (0.1.6) is behind the latest release on PyPI (0.1.7): `pip install wealth` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/thorwhalen/wealth/commit/0fbbae16c7106ba44cdba45ef7e14ec08cde9b9f"><code>0fbbae16c7106ba44cdba45ef7e14ec08cde9b9f</code></a> |
+| Commit | <a href="https://github.com/thorwhalen/wealth/commit/6281ccaa2d7a5be059961a66aff4f445b4c0a84d"><code>6281ccaa2d7a5be059961a66aff4f445b4c0a84d</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -26,15 +28,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>thorwhalen/wealth</code> |
-| Run | <a href="https://github.com/thorwhalen/wealth/actions/runs/45063631213">45063631213</a> |
+| Run | <a href="https://github.com/thorwhalen/wealth/actions/runs/51487275633">51487275633</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>0fbbae16c7106ba44cdba45ef7e14ec08cde9b9f</code> (in the history of the built commit) |
+| Event commit | <code>6281ccaa2d7a5be059961a66aff4f445b4c0a84d</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.23 |
+| epythet | 0.2.32 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -53,14 +55,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/wealth/0.1.6/">0.1.6</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/wealth/0.1.7/">0.1.7</a>, newer than the documented version (0.1.6).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/wealth && cd wealth
-git checkout 0fbbae16c7106ba44cdba45ef7e14ec08cde9b9f
-pip install "epythet==0.2.23"
+git checkout 6281ccaa2d7a5be059961a66aff4f445b4c0a84d
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

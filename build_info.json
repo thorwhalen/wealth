@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-22T20:00:08Z",
+  "built_at": "2026-12-24T02:01:47Z",
   "package": {
     "name": "wealth",
     "version": "0.1.6",
@@ -9,28 +9,28 @@
   },
   "git": {
     "available": true,
-    "commit": "0fbbae16c7106ba44cdba45ef7e14ec08cde9b9f",
-    "short_commit": "0fbbae1",
+    "commit": "6281ccaa2d7a5be059961a66aff4f445b4c0a84d",
+    "short_commit": "6281cca",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/wealth",
-    "commit_url": "https://github.com/thorwhalen/wealth/commit/0fbbae16c7106ba44cdba45ef7e14ec08cde9b9f",
+    "commit_url": "https://github.com/thorwhalen/wealth/commit/6281ccaa2d7a5be059961a66aff4f445b4c0a84d",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/wealth",
-    "sha": "0fbbae16c7106ba44cdba45ef7e14ec08cde9b9f",
+    "sha": "6281ccaa2d7a5be059961a66aff4f445b4c0a84d",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "45063631213",
-    "run_url": "https://github.com/thorwhalen/wealth/actions/runs/45063631213",
+    "run_id": "51487275633",
+    "run_url": "https://github.com/thorwhalen/wealth/actions/runs/51487275633",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -56,18 +56,20 @@
   },
   "site": {
     "modules_documented": 6,
-    "objects_documented": 8
+    "objects_documented": 9
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.6",
-    "relation": "same",
+    "latest": "0.1.7",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/wealth && cd wealth\ngit checkout 0fbbae16c7106ba44cdba45ef7e14ec08cde9b9f\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/wealth && cd wealth\ngit checkout 6281ccaa2d7a5be059961a66aff4f445b4c0a84d\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.1.6) is behind the latest release on PyPI (0.1.7): `pip install wealth` gives newer code than these docs describe."
+    ]
   }
 }

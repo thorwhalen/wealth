@@ -255,6 +255,8 @@
           <section id="module-wealth.ishares_src">
 <span id="wealth-ishares-src"></span><h1>wealth.ishares_src<a class="headerlink" href="#module-wealth.ishares_src" title="Link to this heading">¶</a></h1>
 <p>Getting data from ishares.com</p>
+<p>If the site asks for a session, put your browser’s <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> header in the <code class="docutils literal notranslate"><span class="pre">WEALTH_ISHARES_COOKIE</span></code>
+environment variable; it is read at each request. Without it, no cookie is sent.</p>
 <p class="rubric">Functions</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
@@ -271,51 +273,60 @@
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">day_of_int_integer</span></code>([date])</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">dflt_not_found_callback</span></code>(x)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#wealth.ishares_src.dflt_headers" title="wealth.ishares_src.dflt_headers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dflt_headers</span></code></a>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DFLT_HEADERS</span></code>, plus the <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> header the environment gives (<code class="docutils literal notranslate"><span class="pre">COOKIE_ENVVAR</span></code>), if any.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">dflt_not_found_callback</span></code>(x)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">double_plot</span></code>(ticker[, df, y1, y2, figsize, style])</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">double_plot</span></code>(ticker[, df, y1, y2, figsize, style])</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">first_valid_from_date</span></code>([start_date, ...])</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">first_valid_from_date</span></code>([start_date, ...])</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_date</span></code>([date])</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_date</span></code>([date])</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_df_for_sp500_compositions</span></code>()</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_df_for_sp500_compositions</span></code>()</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_some_sp500_composition_data</span></code>()</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_some_sp500_composition_data</span></code>()</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_valid_response</span></code>(response)</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_valid_response</span></code>(response)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_yyyymmdd_integer</span></code>([date])</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_yyyymmdd_integer</span></code>([date])</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">kv_to_data_dict</span></code>(kv)</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">kv_to_data_dict</span></code>(kv)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">prep_sp500_composition_raw_data</span></code>(...)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">prep_sp500_composition_raw_data</span></code>(...)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">response_for_date</span></code>([date, headers])</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">response_for_date</span></code>([date, headers])</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">response_to_data</span></code>(response)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">response_to_data</span></code>(response)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#wealth.ishares_src.sorted_union_of_datas" title="wealth.ishares_src.sorted_union_of_datas"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sorted_union_of_datas</span></code></a>(*dicts)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#wealth.ishares_src.sorted_union_of_datas" title="wealth.ishares_src.sorted_union_of_datas"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sorted_union_of_datas</span></code></a>(*dicts)</p></td>
 <td><p>Returns the union of the dicts, sorted (reversed) by keys</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">stackedplot</span></code>(df[, value_col, date_col, ...])</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">stackedplot</span></code>(df[, value_col, date_col, ...])</p></td>
 <td><p></p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<dl class="py function">
+<dt class="sig sig-object py" id="wealth.ishares_src.dflt_headers">
+<span class="sig-prename descclassname"><span class="pre">wealth.ishares_src.</span></span><span class="sig-name descname"><span class="pre">dflt_headers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/wealth/ishares_src.html#dflt_headers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wealth.ishares_src.dflt_headers" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">DFLT_HEADERS</span></code>, plus the <code class="docutils literal notranslate"><span class="pre">Cookie</span></code> header the environment gives (<code class="docutils literal notranslate"><span class="pre">COOKIE_ENVVAR</span></code>), if any.</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="wealth.ishares_src.sorted_union_of_datas">
 <span class="sig-prename descclassname"><span class="pre">wealth.ishares_src.</span></span><span class="sig-name descname"><span class="pre">sorted_union_of_datas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">dicts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/wealth/ishares_src.html#sorted_union_of_datas"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wealth.ishares_src.sorted_union_of_datas" title="Link to this definition">¶</a></dt>
@@ -376,6 +387,7 @@
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">wealth.ishares_src</a><ul>
+<li><a class="reference internal" href="#wealth.ishares_src.dflt_headers"><code class="docutils literal notranslate"><span class="pre">dflt_headers()</span></code></a></li>
 <li><a class="reference internal" href="#wealth.ishares_src.sorted_union_of_datas"><code class="docutils literal notranslate"><span class="pre">sorted_union_of_datas()</span></code></a></li>
 </ul>
 </li>

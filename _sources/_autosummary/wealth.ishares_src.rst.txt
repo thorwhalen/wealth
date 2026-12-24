@@ -12,6 +12,7 @@ wealth.ishares\_src
       curl_headers_string_to_jdict
       data_getter
       day_of_int_integer
+      dflt_headers
       dflt_not_found_callback
       double_plot
       first_valid_from_date

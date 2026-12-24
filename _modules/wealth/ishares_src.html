@@ -244,14 +244,20 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for wealth.ishares_src</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Getting data from ishares.com"""</span>
+<span></span><span class="sd">"""Getting data from ishares.com</span>
+
+<span class="sd">If the site asks for a session, put your browser's ``Cookie`` header in the ``WEALTH_ISHARES_COOKIE``</span>
+<span class="sd">environment variable; it is read at each request. Without it, no cookie is sent.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">wealth.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">json_store</span>
 
 <span class="n">DFLT_HEADERS_STR</span> <span class="o">=</span> <span class="s1">'''</span>
-<span class="s1">-H ‘Accept: application/json, text/javascript, /; q=0.01’ -H ‘Cookie: AllowAnalytics=true; omni_newRepeat=1631073161998-Repeat; at_check=true; mbox=session#8889a7632acd48d4ab7c7afd31aab62e#1631074614; JSESSION_blk-one01=BEDD3BCE752184793FDA163E00C48453.04; ts-us-ishares-locale=en_US; us-ishares-recent-funds=239726’ -H ‘Accept-Language: en-us’ -H ‘Host: www.ishares.com’ -H ‘User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.2 Safari/605.1.15’ -H ‘Referer: https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf’ -H ‘Accept-Encoding: gzip, deflate, br’ -H ‘Connection: keep-alive’ -H ‘X-Requested-With: XMLHttpRequest’</span>
+<span class="s1">-H ‘Accept: application/json, text/javascript, /; q=0.01’ -H ‘Accept-Language: en-us’ -H ‘Host: www.ishares.com’ -H ‘User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.2 Safari/605.1.15’ -H ‘Referer: https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf’ -H ‘Accept-Encoding: gzip, deflate, br’ -H ‘Connection: keep-alive’ -H ‘X-Requested-With: XMLHttpRequest’</span>
 <span class="s1">'''</span>
 
 
@@ -279,7 +285,6 @@
 
 <span class="n">DFLT_HEADERS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">'Accept'</span><span class="p">:</span> <span class="s1">'application/json, text/javascript, /; q=0.01'</span><span class="p">,</span>
-    <span class="s1">'Cookie'</span><span class="p">:</span> <span class="s1">'AllowAnalytics=true; omni_newRepeat=1631073161998-Repeat; at_check=true; mbox=session#8889a7632acd48d4ab7c7afd31aab62e#1631074614; JSESSION_blk-one01=BEDD3BCE752184793FDA163E00C48453.04; ts-us-ishares-locale=en_US; us-ishares-recent-funds=239726'</span><span class="p">,</span>
     <span class="s1">'Accept-Language'</span><span class="p">:</span> <span class="s1">'en-us'</span><span class="p">,</span>
     <span class="s1">'Host'</span><span class="p">:</span> <span class="s1">'www.ishares.com'</span><span class="p">,</span>
     <span class="s1">'User-Agent'</span><span class="p">:</span> <span class="s1">'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.2 Safari/605.1.15'</span><span class="p">,</span>
@@ -290,6 +295,19 @@
 <span class="p">}</span>
 
 
+<span class="c1"># The environment variable that holds the Cookie header to send to ishares.com, if any.</span>
+<span class="n">COOKIE_ENVVAR</span> <span class="o">=</span> <span class="s1">'WEALTH_ISHARES_COOKIE'</span>
+
+
+<div class="viewcode-block" id="dflt_headers">
+<a class="viewcode-back" href="../../_autosummary/wealth.ishares_src.html#wealth.ishares_src.dflt_headers">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">dflt_headers</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""``DFLT_HEADERS``, plus the ``Cookie`` header the environment gives (``COOKIE_ENVVAR``), if any."""</span>
+    <span class="n">cookie</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">COOKIE_ENVVAR</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">DFLT_HEADERS</span><span class="p">,</span> <span class="s1">'Cookie'</span><span class="p">:</span> <span class="n">cookie</span><span class="p">}</span> <span class="k">if</span> <span class="n">cookie</span> <span class="k">else</span> <span class="nb">dict</span><span class="p">(</span><span class="n">DFLT_HEADERS</span><span class="p">)</span></div>
+
+
+
 <span class="n">DFLT_DATE</span> <span class="o">=</span> <span class="mi">2021_08_27</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Union</span>
@@ -298,7 +316,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">response_for_date</span><span class="p">(</span><span class="n">date</span><span class="o">=</span><span class="n">DFLT_DATE</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="n">headers</span> <span class="o">=</span> <span class="n">headers</span> <span class="ow">or</span> <span class="n">DFLT_HEADERS</span>
+    <span class="n">headers</span> <span class="o">=</span> <span class="n">headers</span> <span class="ow">or</span> <span class="n">dflt_headers</span><span class="p">()</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
     <span class="k">return</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
